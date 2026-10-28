@@ -177,6 +177,13 @@
     * تشييد لوحة الكاتب الذكية المستقلة (`docs/writer_dashboard.html`) بنظام بصري مستقر تماماً (قارئ المتن التفاعلي، محاكي التوهين الصوتي، شبكة السببية، عدادات الغلاف الحيوي، ومنطقة استيراد الروايات).
     * خادم العرض المحلي الخفيف (`world_engine/serve.py`) وأوامر CLI الجديدة (`export-vault`, `serve`).
     * ارتقاء حزمة الاختبارات المؤتمتة إلى **131 اختباراً ناجحاً بنسبة 100% (Green)** دون أي تراجع.
+  * ✅ **المرحلة 8 (إصدار 2.7.0 - Granular Agent-Native CLI Harness معيار CLI-Anything):**
+    * تكسير واجهة الأوامر الأحادية (Monolithic CLI) إلى محرك عمليات حبيبية مستقلة (`world_engine/granular.py` و `GranularEngine`).
+    * اعتماد مبدأ **«الاستبطان قبل التعديل» (Introspection before Mutation)** لتمكين الوكلاء الذكيين من استجواب الحقل الصوتي، الطوبولوجيا، والخط الزمني بدقة متناهية.
+    * تدشين 4 أوامر حبيبية: الكيانات (`entity` - list/inspect/locate)، الفضاء والصوتيات (`space` - status/emit-sound/check-air/telemetry)، السببية والزمنية (`causal` - list/trace-causes/trace-effects/verify)، والتدقيق الجراحي (`audit --rule / --character / --lines`).
+    * دعم عقد JSON الصارم بالكامل (`--json`) عبر كافة الأوامر الفرعية.
+    * توثيق مهارة الوكيل القياسية (`.agents/skills/world-engine/SKILL.md` و `world_engine/SKILL.md`) وفق مواصفة `HARNESS.md`.
+    * تشييد حزمة اختبارات شاملة في `tests/test_world_engine_granular_cli.py` وارتقاء الاختبارات إلى **147 اختباراً ناجحاً بنسبة 100% (Green)** مع بقاء المتن الأصلي `00_BASELINE/novel_baseline.md` نقياً بنسبة 100%.
 
 
 

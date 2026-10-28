@@ -22,8 +22,10 @@ from world_engine.dag import (
     CausalityDAGValidator,
     CausalCycleError,
 )
+from world_engine.granular import GranularEngine
 
 __version__ = "1.0.0"
+__framework_version__ = "2.7.0"
 __all__ = [
     "DeclarativeInvariantEvaluator",
     "SafeExpressionEvaluator",
@@ -34,4 +36,5 @@ __all__ = [
     "CausalityDAGVerifier",
     "CausalityDAGValidator",
     "CausalCycleError",
+    "GranularEngine",
 ]

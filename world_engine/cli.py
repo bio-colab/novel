@@ -12,6 +12,7 @@ License: MIT
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -23,6 +24,7 @@ import yaml
 from world_engine.evaluator import DeclarativeInvariantEvaluator
 from world_engine.validator import WorldSchemaValidator
 from world_engine.dag import CausalityDAGVerifier
+from world_engine.granular import GranularEngine
 
 if sys.stdout.encoding != "utf-8":
     try:
@@ -121,15 +123,95 @@ def audit_world(manifest_path: Path) -> Dict[str, Any]:
 
 
 def cmd_audit(args: argparse.Namespace) -> int:
-    """Execute holistic schema validation and invariant evaluation on a world."""
-    manifest_path = Path(args.manifest) if args.manifest else DEFAULT_MANIFEST_PATH
+    """Execute holistic or granular schema validation and invariant evaluation on a world."""
+    manifest_path = Path(args.manifest) if getattr(args, "manifest", None) else DEFAULT_MANIFEST_PATH
+    use_json = getattr(args, "json", False)
+    instance_dir = manifest_path.parent if manifest_path else None
+
+    # Granular option 1: Audit single rule
+    if getattr(args, "rule", None):
+        engine = GranularEngine(instance_dir=instance_dir)
+        report = engine.audit_single_rule(args.rule)
+        if use_json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            if not report.get("found"):
+                print(f"❌ {report.get('error')}")
+                return 1
+            print(f"Audit Law [{report['rule_id']}] {report.get('name')}: {report['status']}")
+            print(f"  Domain: {report.get('domain')} | Severity: {report.get('severity')}")
+            if report.get("violations"):
+                for v in report["violations"]:
+                    print(f"  ❌ Violation: {v.get('message')}")
+        return 0 if report.get("passed") else 1
+
+    # Granular option 2: Audit single character
+    if getattr(args, "character", None):
+        engine = GranularEngine(instance_dir=instance_dir)
+        report = engine.audit_character(args.character)
+        if use_json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            if not report.get("found", True):
+                print(f"❌ {report.get('error')}")
+                return 1
+            print(f"Audit Character [{report.get('character')}]: {report.get('status')}")
+            print(f"  Location: {report.get('location')} ({report.get('affordance_slot')})")
+            print(f"  Zone Confinement: {report.get('zone_confinement')} | Spatial Collision: {report.get('spatial_collision')}")
+            print(f"  Bio-thermal State: {report.get('bio_thermal_status')}")
+        return 0
+
+    # Granular option 3: Audit line range
+    if getattr(args, "lines", None):
+        engine = GranularEngine(instance_dir=instance_dir)
+        start_line, end_line = args.lines
+        report = engine.audit_lines(start_line, end_line)
+        if use_json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            print(f"Audit Lines [{start_line}..{end_line}]: {report['bugs_count']} documented invariants found")
+            for bug in report.get("detected_invariants", []):
+                print(f"  ⚠️ [{bug.get('id')}] Lines: {bug.get('matched_lines')} - {bug.get('title')}")
+                print(f"     Law Broken: {bug.get('law_broken')} | Severity: {bug.get('severity')}")
+        return 0
+
+    # Holistic Audit (classic behavior)
+    report = audit_world(manifest_path)
+
+    if use_json:
+        # Format serializable dict
+        serializable_report = {
+            "manifest_path": report["manifest_path"],
+            "is_valid": report["is_valid"],
+            "manifest_valid": report["manifest_valid"],
+            "rules_valid": report["rules_valid"],
+            "entities_valid": report["entities_valid"],
+            "cross_references_valid": report["cross_references_valid"],
+            "schema_errors": report["schema_errors"],
+            "dag_valid": report["dag_valid"],
+            "events_count": report["events_count"],
+            "rules_evaluated": report["rules_evaluated"],
+            "triggered_rules": report["triggered_rules"],
+            "invariants_passed": report["invariants_passed"],
+            "invariants_checked": report["invariants_checked"],
+            "violations_count": len(report["invariant_violations"]),
+            "invariant_violations": [
+                {
+                    "rule_id": v.rule_id,
+                    "rule_name": v.rule_name,
+                    "severity": v.severity,
+                    "message": v.message,
+                }
+                for v in report["invariant_violations"]
+            ],
+        }
+        print(json.dumps(serializable_report, ensure_ascii=False, indent=2))
+        return 0 if report["is_valid"] else 1
 
     print("===========================================================================")
     print("  WORLD ENGINE CLI: UNIFIED AUDIT (مدقق نظام تشغيل العوالم الموحد)")
     print("===========================================================================")
     print(f"Auditing world manifest: {manifest_path}")
-
-    report = audit_world(manifest_path)
 
     print("\n--- 1. SCHEMA & CONTRACT VALIDATION ---")
     print(f"  • World Manifest Schema:  {'✅ VALID' if report['manifest_valid'] else '❌ INVALID'}")
@@ -324,6 +406,193 @@ def cmd_recommend_rules(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_entity(args: argparse.Namespace) -> int:
+    """Manage and inspect entities in granular mode."""
+    engine = GranularEngine(instance_dir=getattr(args, "instance", None))
+    action = args.entity_action
+    use_json = getattr(args, "json", False)
+
+    if action == "list":
+        data = engine.list_entities(tier=getattr(args, "tier", None))
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            print("===========================================================================")
+            print(f"  WORLD ENGINE: ENTITY CATALOG ({len(data)} characters)")
+            print("===========================================================================")
+            for c in data:
+                print(f"  • {c['name']} [{c['tier']}] - Role: {c['role']} | Location: {c['location']} ({c['affordance_slot']})")
+        return 0
+
+    elif action == "inspect":
+        if not getattr(args, "name", None):
+            print("❌ Error: Missing character name or ID to inspect.")
+            return 1
+        data = engine.inspect_entity(args.name)
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            if not data.get("found"):
+                print(f"❌ {data.get('error')}")
+                return 1
+            print("===========================================================================")
+            print(f"  CHARACTER DOSSIER: {data['name']} ({data['id']})")
+            print("===========================================================================")
+            print(f"  Tier: {data['tier']} | Status: {data['status']}")
+            print(f"  Role: {data['role']}")
+            print(f"  Location: {data['location']} | Affordance Slot: {data['affordance_slot']}")
+            print(f"  Behavioral Tic: {data['behavioral_tic']}")
+            print(f"  Known Truths: {len(data['known_truths'])} items | Blind Spots: {len(data['blind_spots'])} items")
+        return 0 if data.get("found") else 1
+
+    elif action == "locate":
+        if not getattr(args, "name", None) or not getattr(args, "zone", None):
+            print("❌ Error: Must specify character name and --zone.")
+            return 1
+        data = engine.locate_entity(args.name, args.zone, slot=getattr(args, "slot", None))
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            if not data.get("success"):
+                print(f"❌ {data.get('error')}")
+                return 1
+            print(f"✅ Relocated {data['character']}: {data['previous_location']} -> {data['new_location']} ({data['assigned_affordance_slot']})")
+        return 0 if data.get("success") else 1
+
+    return 1
+
+
+def cmd_space(args: argparse.Namespace) -> int:
+    """Simulate spatial acoustics, atmosphere, and telemetry."""
+    engine = GranularEngine(instance_dir=getattr(args, "instance", None))
+    action = args.space_action
+    use_json = getattr(args, "json", False)
+
+    if action == "status":
+        data = engine.get_space_status(milestone_idx=getattr(args, "milestone", None))
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            print("===========================================================================")
+            print(f"  SPATIAL TOPOLOGY STATUS: {data['spatial_scope']} ({data['total_length_m']}m)")
+            print("===========================================================================")
+            for z in data["zones"]:
+                print(f"  • {z['name']} ({z['id']}): {z['occupants_count']} occupants {z['occupants']}")
+        return 0
+
+    elif action == "emit-sound":
+        src = getattr(args, "source", "car_01_guard") or "car_01_guard"
+        stype = getattr(args, "type", "GUNSHOT") or "GUNSHOT"
+        data = engine.simulate_sound_emission(src, sound_type=stype)
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            print("===========================================================================")
+            print(f"  ACOUSTIC SIMULATION: {data['sound_type']} emitted at {data['source_zone']} ({data['emitted_db']} dB)")
+            print("===========================================================================")
+            for zid, zinfo in data["zone_attenuations"].items():
+                print(f"  • {zinfo['zone_name']}: {zinfo['received_db']} dB ({zinfo['perception_classification']})")
+        return 0
+
+    elif action == "check-air":
+        zone = getattr(args, "zone", "car_02_middle") or "car_02_middle"
+        data = engine.check_air_quality(zone_id=zone)
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            print("===========================================================================")
+            print(f"  ATMOSPHERIC & AIR AUDIT: {data['zone_id']}")
+            print("===========================================================================")
+            print(f"  CO2: {data['co2_ppm']} ppm | O2: {data['o2_percentage']}%")
+            print(f"  Hypercapnia Status: {data['hypercapnia_status']} (Severity: {data['severity']})")
+            print(f"  Governing Law: {data['governing_law']}")
+        return 0
+
+    elif action == "telemetry":
+        data = engine.get_telemetry(milestone_idx=getattr(args, "milestone", None))
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            print("===========================================================================")
+            print(f"  PHYSICAL TELEMETRY: [{data['milestone_id']} - {data['clock_time']}]")
+            print("===========================================================================")
+            print(f"  Temperature: {data['temperature_c']}°C (Diesel gelling: {data['diesel_paraffin_gelling']})")
+            print(f"  Westinghouse Pneumatics: {data['westinghouse_brake_pressure_bar']} bar (Brakes clamped: {data['brakes_clamped']})")
+            print(f"  Ambient Lux: {data['ambient_lux']} Lux | CO2: {data['co2_car_02_ppm']} ppm")
+            print(f"  Battery: {data['battery_charge_percent']}% | Water Reserve: {data['water_reserve_liters']}L")
+        return 0
+
+    return 1
+
+
+def cmd_causal(args: argparse.Namespace) -> int:
+    """Inspect and verify causality DAG."""
+    engine = GranularEngine(instance_dir=getattr(args, "instance", None))
+    action = args.causal_action
+    use_json = getattr(args, "json", False)
+
+    if action == "list":
+        data = engine.list_causal_events(actor=getattr(args, "actor", None))
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            print("===========================================================================")
+            print(f"  CAUSALITY TIMELINE ({len(data)} events)")
+            print("===========================================================================")
+            for ev in data:
+                print(f"  • [{ev.get('id')}] T+{ev.get('minute', 0)}m | Actor: {ev.get('actor')} - {ev.get('description')}")
+        return 0
+
+    elif action == "trace-causes":
+        if not getattr(args, "event_id", None):
+            print("❌ Error: Missing event_id to trace causes.")
+            return 1
+        data = engine.trace_causes(args.event_id)
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            if not data.get("found"):
+                print(f"❌ {data.get('error')}")
+                return 1
+            print("===========================================================================")
+            print(f"  UPSTREAM CAUSAL DEPENDENCIES for [{data['event_id']}]: {data['upstream_causes_count']} causes")
+            print("===========================================================================")
+            for c in data["causes"]:
+                print(f"  ⬅️ Caused by: [{c.get('id')}] {c.get('description')}")
+        return 0 if data.get("found") else 1
+
+    elif action == "trace-effects":
+        if not getattr(args, "event_id", None):
+            print("❌ Error: Missing event_id to trace effects.")
+            return 1
+        data = engine.trace_effects(args.event_id)
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            if not data.get("found"):
+                print(f"❌ {data.get('error')}")
+                return 1
+            print("===========================================================================")
+            print(f"  DOWNSTREAM CAUSAL EFFECTS of [{data['event_id']}]: {data['downstream_effects_count']} effects")
+            print("===========================================================================")
+            for ef in data["effects"]:
+                print(f"  ➡️ Leads to: [{ef.get('id')}] {ef.get('description')}")
+        return 0 if data.get("found") else 1
+
+    elif action == "verify":
+        data = engine.verify_causality()
+        if use_json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            print("===========================================================================")
+            print(f"  CAUSALITY GRAPH ACYCLICITY: {data['status']}")
+            print("===========================================================================")
+            print(f"  Is Acyclic: {data['is_acyclic']} | Total Events: {data['events_count']}")
+        return 0 if data["is_acyclic"] else 1
+
+    return 1
+
+
 def cmd_export_vault(args: argparse.Namespace) -> int:
     """Export world instance to a fully connected Obsidian vault."""
     from world_engine.vault_generator import ObsidianVaultGenerator
@@ -390,6 +659,59 @@ def main():
         default=None,
         help="Path to world_manifest.yaml (defaults to Sand Train manifest)"
     )
+    audit_parser.add_argument(
+        "--rule",
+        type=str,
+        default=None,
+        help="Audit a specific statutory rule or invariant by ID (e.g. LAW-PHYS-01)"
+    )
+    audit_parser.add_argument(
+        "--character",
+        type=str,
+        default=None,
+        help="Audit epistemic and behavioral invariants for a specific character"
+    )
+    audit_parser.add_argument(
+        "--lines",
+        type=int,
+        nargs=2,
+        metavar=("START", "END"),
+        default=None,
+        help="Audit narrative physical invariants within a specific line range"
+    )
+    audit_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Output results in machine-readable JSON format"
+    )
+
+    # Subcommand: entity
+    entity_parser = subparsers.add_parser("entity", help="Inspect and query narrative entities (characters, agents)")
+    entity_parser.add_argument("entity_action", choices=["list", "inspect", "locate"], help="Action to execute")
+    entity_parser.add_argument("name", nargs="?", default=None, help="Character name or ID (for inspect/locate)")
+    entity_parser.add_argument("--tier", type=str, default=None, help="Filter by tier: primary, secondary, tertiary")
+    entity_parser.add_argument("--zone", type=str, default=None, help="Target zone for locate")
+    entity_parser.add_argument("--slot", type=str, default=None, help="Specific affordance slot for locate")
+    entity_parser.add_argument("--instance", type=Path, default=None, help="Path to world instance directory")
+    entity_parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+
+    # Subcommand: space
+    space_parser = subparsers.add_parser("space", help="Simulate spatial topology, acoustic attenuation, and telemetry")
+    space_parser.add_argument("space_action", choices=["status", "emit-sound", "check-air", "telemetry"], help="Action to execute")
+    space_parser.add_argument("--source", type=str, default=None, help="Sound emission source zone (e.g. car_01_guard)")
+    space_parser.add_argument("--type", type=str, default=None, help="Sound type (GUNSHOT, WHISPER, SCREAM, METAL_GROAN)")
+    space_parser.add_argument("--zone", type=str, default=None, help="Zone to check (e.g. car_02_middle)")
+    space_parser.add_argument("--milestone", type=int, default=None, help="Milestone index (0 to 4)")
+    space_parser.add_argument("--instance", type=Path, default=None, help="Path to world instance directory")
+    space_parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+
+    # Subcommand: causal
+    causal_parser = subparsers.add_parser("causal", help="Inspect and verify causal DAG and event dependencies")
+    causal_parser.add_argument("causal_action", choices=["list", "trace-causes", "trace-effects", "verify"], help="Action to execute")
+    causal_parser.add_argument("event_id", nargs="?", default=None, help="Event ID (for trace-causes / trace-effects)")
+    causal_parser.add_argument("--actor", type=str, default=None, help="Filter events by actor")
+    causal_parser.add_argument("--instance", type=Path, default=None, help="Path to world instance directory")
+    causal_parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
 
     # Subcommand: init
     init_parser = subparsers.add_parser("init", help="Initialize a new narrative world instance from template")
@@ -427,6 +749,12 @@ def main():
 
     if args.command == "audit":
         sys.exit(cmd_audit(args))
+    elif args.command == "entity":
+        sys.exit(cmd_entity(args))
+    elif args.command == "space":
+        sys.exit(cmd_space(args))
+    elif args.command == "causal":
+        sys.exit(cmd_causal(args))
     elif args.command == "init":
         sys.exit(cmd_init(args))
     elif args.command == "ingest":
