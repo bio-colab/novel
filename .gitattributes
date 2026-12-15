@@ -1,4 +1,4 @@
-﻿# Enforce consistent LF line endings across all platforms (Windows, Linux, macOS)
+# Enforce consistent LF line endings across all platforms (Windows, Linux, macOS)
 * text=auto eol=lf
 
 # Explicitly ensure baseline manuscript and text files are always LF
