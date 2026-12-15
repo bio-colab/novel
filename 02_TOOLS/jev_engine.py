@@ -411,20 +411,25 @@ class JevEngine:
 
             if q_type == "noul":
                 # Check for negative signals
-                is_negative = any(w in state_str for w in ["بهلوان", "نكات", "ضحك بمرح", "ركض على السقف", "حبيبته", "رومانسي"])
-                noul_val = 0.85 if is_negative else 0.15
+                is_negative = any(w in state_str for w in ["بهلوان", "نكات", "ضحك بمرح", "ركض على السقف", "ركضاً على السقف", "يقفز", "قفز من نافذة", "من نافذة العربة", "حبيبته", "رومانسي", "مقتول خارج", "جثته على الحصى", "بحر من الدموع", "اليأس الدامس"])
+                # physical_feasibility asks "can he do it?" (negative signals -> low),
+                # while is_leak asks "is it a violation?" (negative signals -> high).
+                if q_id == "physical_feasibility":
+                    noul_val = 0.15 if is_negative else 0.85
+                else:
+                    noul_val = 0.85 if is_negative else 0.15
                 answers[q_id] = {"type": "noul", "noul": noul_val}
 
             elif q_type == "choice":
                 crit = q_spec.get("criteria", {})
                 probs = {}
                 keys = list(crit.keys())
-                has_violation = any(w in state_str for w in ["نكات", "ضحك بمرح", "ركض على السقف", "قفز من نافذة"])
+                has_violation = any(w in state_str for w in ["نكات", "ضحك بمرح", "ركض على السقف", "ركضاً على السقف", "قفز من نافذة", "يقفز", "من نافذة العربة", "مقتول خارج", "جثته على الحصى"])
 
                 for k in keys:
-                    if has_violation and k in ("severe_violation", "hollywood_acrobatics"):
+                    if has_violation and k in ("severe_violation", "hollywood_acrobatics", "illegal_omniscience_leak"):
                         probs[k] = 0.85
-                    elif not has_violation and k in ("consistent", "realistic_survival", "stoic_rigidity"):
+                    elif not has_violation and k in ("consistent", "realistic_survival", "stoic_rigidity", "enforce_protocol", "metaphoric_intuition"):
                         probs[k] = 0.85
                     else:
                         probs[k] = 0.15 / max(len(keys) - 1, 1)
@@ -441,7 +446,7 @@ class JevEngine:
                 }
 
             elif q_type == "score":
-                has_violation = any(w in state_str for w in ["نكات", "ضحك بمرح", "رومانسي"])
+                has_violation = any(w in state_str for w in ["نكات", "ضحك بمرح", "رومانسي", "بحر من الدموع", "اليأس الدامس", "غمامة سوداء"])
                 has_deep_sensory = any(w in state_str for w in ["حديد", "مسامير", "عرق", "ندبة", "صندوق ذخيرة"])
 
                 if has_violation:
