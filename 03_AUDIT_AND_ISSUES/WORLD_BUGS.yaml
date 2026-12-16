@@ -575,6 +575,7 @@ bugs:
     fragility_score: 0.8
   remediation_proposal:
     proposal_id: PR-011-MAWAL-ACOUSTIC
+    proposal_file: 04_STAGING/proposals/PR_011_mawal_acoustic.md
     patch: >
       إضافة توتر حركي مادي في مستهل الموال: رفع خالد لسبابته مهدداً ومتحفزاً لإسكات عزيز قبل أن تلجمه نبرة الصوت
       ويدرك فسيولوجياً أن الموال هو ما يمنع رفاقه من الاستسلام لموت الصقيع والذهول التخادري.
@@ -615,6 +616,7 @@ bugs:
     fragility_score: 0.65
   remediation_proposal:
     proposal_id: PR-012-BATTERY-COLLAPSE
+    proposal_file: 04_STAGING/proposals/PR_012_battery_collapse.md
     patch: >
       توثيق لحظة موت البطاريات عند الدقيقة 210 (قبيل الكمين): احمرار فتيل المصباح، طقطقة انقطاع المرحل (Relay)،
       وهبوط العربة في العتمة التامة التي أجبرت الحراس على إشعال أول عود ثقاب.
