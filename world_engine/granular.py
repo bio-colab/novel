@@ -414,8 +414,24 @@ class GranularEngine:
             return {"found": False, "error": f"Event '{event_id}' not found in causality graph."}
 
         target = ev_map[event_id]
-        causes_ids = target.get("caused_by") or target.get("dependencies", [])
-        causes_details = [ev_map.get(cid, {"id": cid, "description": "Unknown"}) for cid in causes_ids]
+        # Direct predecessors: explicit caused_by/dependencies, plus reverse
+        # lookup of the `causes` edges every shipped causality_graph.yaml uses.
+        direct = list(target.get("caused_by") or target.get("dependencies", []))
+        for e in events:
+            if event_id in (e.get("causes") or []) and e.get("id") not in direct:
+                direct.append(e.get("id"))
+        # Transitive closure over predecessors (cycle-safe).
+        seen, order, stack = set(), [], list(direct)
+        while stack:
+            cid = stack.pop(0)
+            if cid in seen or cid == event_id:
+                continue
+            seen.add(cid); order.append(cid)
+            node = ev_map.get(cid, {})
+            preds = list(node.get("caused_by") or node.get("dependencies", []))
+            preds += [e.get("id") for e in events if cid in (e.get("causes") or [])]
+            stack.extend(p for p in preds if p not in seen)
+        causes_details = [ev_map.get(cid, {"id": cid, "description": "Unknown"}) for cid in order]
 
         return {
             "found": True,
