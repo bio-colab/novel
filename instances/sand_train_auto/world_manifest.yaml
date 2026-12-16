@@ -1,4 +1,6 @@
 schema_version: 1.0.0
+instance_status: raw_auto_extraction_unverified
+source_of_truth: 05_WORLD_BRAIN
 world_id: sand_train_auto
 title: قطار الرمل
 genre: existential_survival_tragedy
@@ -7,7 +9,7 @@ chronotope:
   coordinates: 31.3°N, 45.3°E
   historical_epoch: 1980s_analog
   start_timestamp: 198X-01-18T19:00:00
-  total_duration_minutes: 640
+  total_duration_minutes: 645
   timestep_minutes: 1.0
 environment:
   temperature_celsius:
