@@ -144,20 +144,20 @@
 ### أُضيف (Added)
 * **المرحلة 1: صياغة المخططات المعيارية والعقد التصريحي للعالم (World Specification Schemas):**
   * بناء المخططات القياسية الثلاثة: `world_manifest.schema.json` و `rule.schema.json` و `entity.schema.json`.
-  * إطلاق المانيفست الموحد لعالم الرواية: [`05_WORLD_BRAIN/world_manifest.yaml`](file:///d:/قطار%20الرمل/1/05_WORLD_BRAIN/world_manifest.yaml).
-  * تقنين 16 قانوناً دستورياً بصيغة تصريحية مهيكلة: [`01_SPECS_AND_RULES/rules_manifest.yaml`](file:///d:/قطار%20الرمل/1/01_SPECS_AND_RULES/rules_manifest.yaml).
-  * إيداع شبكة الأحداث السببية كملف بيانات نقي: [`05_WORLD_BRAIN/causality_graph.yaml`](file:///d:/قطار%20الرمل/1/05_WORLD_BRAIN/causality_graph.yaml).
-  * بناء أداة التحقق والربط المتبادل: [`02_TOOLS/schema_validator.py`](file:///d:/قطار%20الرمل/1/02_TOOLS/schema_validator.py).
+  * إطلاق المانيفست الموحد لعالم الرواية: [`05_WORLD_BRAIN/world_manifest.yaml`](05_WORLD_BRAIN/world_manifest.yaml).
+  * تقنين 16 قانوناً دستورياً بصيغة تصريحية مهيكلة: [`01_SPECS_AND_RULES/rules_manifest.yaml`](01_SPECS_AND_RULES/rules_manifest.yaml).
+  * إيداع شبكة الأحداث السببية كملف بيانات نقي: [`05_WORLD_BRAIN/causality_graph.yaml`](05_WORLD_BRAIN/causality_graph.yaml).
+  * بناء أداة التحقق والربط المتبادل: [`02_TOOLS/schema_validator.py`](02_TOOLS/schema_validator.py).
   * إضافة حزمة اختبارات المخططات: `tests/test_world_schema.py` (9 اختبارات امتثال وطفرات سلبية).
 * **المرحلة 2: محرك تقييم القوانين التصريحي الآمن (`02_TOOLS/declarative_evaluator.py`):**
   * استجابة لتوجيه JEV الصارم (بنسبة 99%)، تم بناء مفسر شجري آمن (`SafeExpressionEvaluator`) عبر حصر العقد المسموحة في AST واستبعاد `eval()` كلياً.
   * فحص الشروط والمشغلات (Triggers) وفرض القيود الحتمية (Invariants) ديناميكياً على حالة العالم.
-  * دمج المحرك كـ **المنظومة الفرعية رقم 23** في مدقق العالم المركزي [`02_TOOLS/world_auditor.py`](file:///d:/قطار%20الرمل/1/02_TOOLS/world_auditor.py).
+  * دمج المحرك كـ **المنظومة الفرعية رقم 23** في مدقق العالم المركزي [`02_TOOLS/world_auditor.py`](02_TOOLS/world_auditor.py).
   * إضافة اختبارات الأمان والنزاهة: `tests/test_declarative_evaluator.py` (12 اختباراً).
 * **المرحلة 3: الفصل المعماري للنواة وعزل القالب (Decoupling & Isolation):**
-  * تشييد حزمة النواة المستقلة [`world_engine/`](file:///d:/قطار%20الرمل/1/world_engine/) كإطار عمل نقي (Framework) يضم: `evaluator.py`, `validator.py`, `dag.py`, و `cli.py`.
+  * تشييد حزمة النواة المستقلة [`world_engine/`](world_engine/) كإطار عمل نقي (Framework) يضم: `evaluator.py`, `validator.py`, `dag.py`, و `cli.py`.
   * حماية التوافقية العكسية عبر Shims في `02_TOOLS/` تمنع انكسار أي شيفرة أو استدعاء قديم.
-  * تأسيس قالب الروايات المرجعي العام [`novel_template/`](file:///d:/قطار%20الرمل/1/novel_template/) متضمناً نماذج المانيفست والقوانين والكائنات والسببية والحالة الابتدائية لتوليد أي عالم جديد.
+  * تأسيس قالب الروايات المرجعي العام [`novel_template/`](novel_template/) متضمناً نماذج المانيفست والقوانين والكائنات والسببية والحالة الابتدائية لتوليد أي عالم جديد.
   * إطلاق واجهة الأوامر الموحدة: `python -m world_engine audit` للفحص التلقائي و `python -m world_engine init` لتوليد عوالم جديدة.
   * إضافة حزمة اختبارات واجهة الأوامر: `tests/test_world_engine_cli.py` (5 اختبارات).
 * **الترقية الكمية الشاملة للاختبارات (Zero Regression Invariant):**
