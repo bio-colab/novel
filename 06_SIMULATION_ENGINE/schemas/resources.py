@@ -18,9 +18,9 @@ class AmmoPoolModel(BaseModel):
         "7.62x39mm",
         description="Strict physical cartridge caliber per LAW-AMMO-01"
     )
-    total_initial_rounds: int = Field(118, ge=0, description="Total ammunition count across all magazines")
+    total_initial_rounds: int = Field(146, ge=0, description="Total ammunition count across all magazines")
     rounds_fired: int = Field(0, ge=0, description="Total expended rounds")
-    rounds_remaining: int = Field(118, ge=0, description="Current unfired ammunition reserve")
+    rounds_remaining: int = Field(146, ge=0, description="Current unfired ammunition reserve")
     distribution: Dict[str, int] = Field(
         default_factory=lambda: {
             "عباس": 27,

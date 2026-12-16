@@ -23,7 +23,7 @@ class TestMetaAuditor(unittest.TestCase):
 
     def test_load_defined_laws(self):
         self.assertTrue(self.loaded, "MetaAuditor must load defined laws from PHYSICAL_LAWS.md.")
-        self.assertEqual(len(self.auditor.defined_laws), 41, "There must be exactly 41 codified laws in PHYSICAL_LAWS.md.")
+        self.assertEqual(len(self.auditor.defined_laws), 42, "There must be exactly 42 codified laws in PHYSICAL_LAWS.md.")
         self.assertIn("LAW-ELEC-01", self.auditor.defined_laws, "LAW-ELEC-01 must be codified in PHYSICAL_LAWS.md.")
         self.assertIn("LAW-BIO-05", self.auditor.defined_laws, "LAW-BIO-05 must be codified in PHYSICAL_LAWS.md.")
         self.assertIn("LAW-CHEM-01", self.auditor.defined_laws, "LAW-CHEM-01 must be codified in PHYSICAL_LAWS.md.")

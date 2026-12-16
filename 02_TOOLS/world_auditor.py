@@ -229,13 +229,14 @@ class WorldAuditor:
         ammo = self.world_state.get("inventory", {}).get("ammunition_7_62x39", {})
         khalid_ammo = ammo.get("weapon_khalid_ak47_rounds", 0)
         abbas_ammo = ammo.get("weapon_abbas_ak47_rounds", 0)
+        hannata_ammo = ammo.get("weapon_hannata_ak47_rounds", 0)
         crate_ammo = ammo.get("wooden_crate_car_01", {}).get("rounds", 0)
         total_effective = ammo.get("total_effective_rounds", 0)
 
-        sum_calculated = khalid_ammo + abbas_ammo + crate_ammo
+        sum_calculated = khalid_ammo + abbas_ammo + hannata_ammo + crate_ammo
         if sum_calculated != total_effective:
             self.violations.append(
-                f"[Resource Invariant Error] Ammo sum ({khalid_ammo} + {abbas_ammo} + {crate_ammo} = {sum_calculated}) does not match total_effective_rounds ({total_effective})."
+                f"[Resource Invariant Error] Ammo sum ({khalid_ammo} + {abbas_ammo} + {hannata_ammo} + {crate_ammo} = {sum_calculated}) does not match total_effective_rounds ({total_effective})."
             )
         else:
             self.passes.append(f"Resource Arithmetic: Ammunition balance strictly verified ({sum_calculated} rounds match total).")

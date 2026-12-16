@@ -2,9 +2,9 @@ metadata:
   schema_version: 1.0.0
   novel_id: sand_train_auto
   charter: نحن نُحلل ونُقيّم.. ولا نُقوّم
-  total_entities_count: 32
+  total_entities_count: 31
   breakdown:
-    characters_count: 10
+    characters_count: 9
     vehicles_count: 4
     props_count: 11
     landmarks_count: 7
@@ -63,18 +63,8 @@ characters:
     role: شخصية رئيسية / فاعل سردي
     affordance_anchor: موضع_خالد
     tic: مسح الكفين الدائم بالبنطال
-    mentions_count: 4
-- entity_id: ENT-CHAR-1006
-  numeric_id: 1006
-  canonical_name: أبو وليد
-  category: CHARACTER
-  parent_entity_id: null
-  location_id: ENT-VEH-2001
-  properties:
-    role: شخصية رئيسية / فاعل سردي
-    affordance_anchor: موضع_أبو_وليد
-    tic: التأمل_الصامت_في_العتمة
-    mentions_count: 2
+    aliases: [أبو وليد]  # كنية خالد بقرار المؤلف 2026-12-16، دُمج الكيان المستقل فيها
+    mentions_count: 6
 - entity_id: ENT-CHAR-1007
   numeric_id: 1007
   canonical_name: سردار
