@@ -8,7 +8,7 @@ chronotope:
   coordinates: "31.3°N, 45.3°E, Azimuth 165°"
   historical_epoch: "1980s_analog"
   start_timestamp: "198X-01-18T19:00:00"
-  total_duration_minutes: 645
+  total_duration_minutes: 646
   timestep_minutes: 1.0
 
 environment:
