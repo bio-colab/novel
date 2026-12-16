@@ -439,6 +439,9 @@ def generate_interactive_html(nodes, edges, output_file: Path):
 </body>
 </html>
 """
+    if os.environ.get("NOVEL_NO_WRITE") == "1":
+        print(f"[check] Would generate interactive world graph HTML: {output_file} ({len(html_template)} chars); not written.")
+        return
     with open(output_file, 'w', encoding='utf-8') as f:
         f.write(html_template)
     print(f"Successfully generated interactive world graph HTML: {output_file} ({os.path.getsize(output_file)} bytes)")

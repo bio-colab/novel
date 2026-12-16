@@ -139,15 +139,15 @@ class SimulationRunner:
 
         # 1. Full canonical entity catalog export
         catalog = self.registry.export_catalog()
-        with open(catalog_json_path, "w", encoding="utf-8") as f:
-            json.dump(catalog, f, ensure_ascii=False, indent=2)
-
-        with open(catalog_yaml_path, "w", encoding="utf-8") as f:
-            yaml.dump(catalog, f, allow_unicode=True, sort_keys=False)
-
-        # 2. Immutable Event Sourcing Ledger exports
-        self.ticker.export_events_json(events_json_path)
-        self.ticker.export_events_jsonl(events_jsonl_path)
+        no_write = os.environ.get("NOVEL_NO_WRITE") == "1"
+        if not no_write:
+            with open(catalog_json_path, "w", encoding="utf-8") as f:
+                json.dump(catalog, f, ensure_ascii=False, indent=2)
+            with open(catalog_yaml_path, "w", encoding="utf-8") as f:
+                yaml.dump(catalog, f, allow_unicode=True, sort_keys=False)
+            # 2. Immutable Event Sourcing Ledger exports
+            self.ticker.export_events_json(events_json_path)
+            self.ticker.export_events_jsonl(events_jsonl_path)
 
         # 3. Deterministic Event Replay Verification (Full State Reconstruction from Event Ledger)
         replayed_registry, replay_ctx = EventReplayer.replay(self.ticker.events_log)
@@ -191,11 +191,11 @@ class SimulationRunner:
             "duration_seconds": round(duration, 3)
         }
 
-        with open(summary_path, "w", encoding="utf-8") as f:
-            json.dump(summary_data, f, ensure_ascii=False, indent=2)
-
-        with open(constraints_path, "w", encoding="utf-8") as f:
-            json.dump({"constraint_cards": cards}, f, ensure_ascii=False, indent=2)
+        if not no_write:
+            with open(summary_path, "w", encoding="utf-8") as f:
+                json.dump(summary_data, f, ensure_ascii=False, indent=2)
+            with open(constraints_path, "w", encoding="utf-8") as f:
+                json.dump({"constraint_cards": cards}, f, ensure_ascii=False, indent=2)
 
         print(f"  ✅ Simulation Completed: 645 minutes advanced ({duration:.2f}s).")
         print(f"  📝 Total Events Recorded: {len(self.ticker.events_log)} discrete events in immutable ledger.")
