@@ -669,6 +669,8 @@ class MasterAuditor:
         self.results["summary"]["failed_checks"] = failed_checks
         self.results["summary"]["success_rate_percent"] = round(success_rate, 2)
 
+        if os.environ.get("NOVEL_NO_WRITE") == "1":
+            return
         os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)
         with open(REPORT_PATH, "w", encoding="utf-8") as f:
             json.dump(self.results, f, ensure_ascii=False, indent=2)
@@ -713,7 +715,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Master Auditor & Platform Orchestrator for Sand Train")
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable verbose testing output")
     parser.add_argument("--ci", action="store_true", help="Run in CI mode")
+    parser.add_argument("--check", action="store_true", help="Check only: write no tracked files (sets NOVEL_NO_WRITE=1)")
     args = parser.parse_args()
+    if args.check:
+        os.environ["NOVEL_NO_WRITE"] = "1"
 
     master = MasterAuditor(verbose=args.verbose, is_ci=args.ci)
     sys.exit(master.run_all())
