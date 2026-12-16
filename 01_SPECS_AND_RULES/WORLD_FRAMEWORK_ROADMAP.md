@@ -47,11 +47,11 @@ flowchart TD
 نحن نقف حالياً عند **~70% من النواة المجردة**، بينما تشكل الـ **~30% المتبقية ديناً معمارياً لاقتران الكود بالرواية**:
 
 ### أ. ما تم إنجازه وأصبح محايداً تماماً (Generic Framework Assets):
-1. **محرك التحكيم الدلالي لـ JEV System One ([`02_TOOLS/jev_engine.py`](file:///d:/قطار%20الرمل/1/02_TOOLS/jev_engine.py)):**
+1. **محرك التحكيم الدلالي لـ JEV System One ([`02_TOOLS/jev_engine.py`](../02_TOOLS/jev_engine.py)):**
    * مستقل تماماً عن تفاصيل أي رواية؛ يقبل سياقاً وحركة أو انفعالاً ويعيد حكماً نوعياً مشفوعاً باحتمالية (Choice, Score, Noul).
-2. **محرك شبكة السببية ([`02_TOOLS/causality_graph.py`](file:///d:/قطار%20الرمل/1/02_TOOLS/causality_graph.py)):**
+2. **محرك شبكة السببية ([`02_TOOLS/causality_graph.py`](../02_TOOLS/causality_graph.py)):**
    * خوارزميات فحص الحلقات والتناقضات وحساب التدفق السببي عامة ونقية 100%.
-3. **محرك العزل المعرفي الإبستمولوجي ([`02_TOOLS/epistemic_tracker.py`](file:///d:/قطار%20الرمل/1/02_TOOLS/epistemic_tracker.py)):**
+3. **محرك العزل المعرفي الإبستمولوجي ([`02_TOOLS/epistemic_tracker.py`](../02_TOOLS/epistemic_tracker.py)):**
    * منطق الحواجز والوسائط ونفي العلم الكلي (Omniscience) محايد ويمكن تطبيقه على أي فضاء مغلق.
 4. **حزمة الاختبارات الشاملة والطفرات السلبية (`tests/`):**
    * 65 اختباراً ناجحاً بنسبة 100%، تؤكد قدرة المنظومة على إثبات قابلية التفنيد (Falsifiability).
@@ -60,9 +60,9 @@ flowchart TD
 
 ### ب. ما هو مقترن بقطار الرمل ويحتاج إلى تجريد (Coupling Bottlenecks):
 1. **القوانين الفيزيائية مكتوبة نثرياً:**
-   * القوانين الـ 34 مسجلة في [`PHYSICAL_LAWS.md`](file:///d:/قطار%20الرمل/1/01_SPECS_AND_RULES/PHYSICAL_LAWS.md) كشروح بشرية ورموز LaTeX، ولا يقرؤها الحاسوب كـ AST أو قواعد شرطية آلية.
+   * القوانين الـ 34 مسجلة في [`PHYSICAL_LAWS.md`](PHYSICAL_LAWS.md) كشروح بشرية ورموز LaTeX، ولا يقرؤها الحاسوب كـ AST أو قواعد شرطية آلية.
 2. **ثوابت برمجية مكتوبة داخل البايثون (Hardcoded Python Invariants):**
-   * في [`02_TOOLS/world_auditor.py`](file:///d:/قطار%20الرمل/1/02_TOOLS/world_auditor.py) توجد دوال حصرية مثل:
+   * في [`02_TOOLS/world_auditor.py`](../02_TOOLS/world_auditor.py) توجد دوال حصرية مثل:
      * `check_pneumatic_brake_invariant`: مكتوبة خصيصاً لمكابح ويستنغهاوس.
      * `check_diesel_paraffin_gelling_invariant`: مكتوبة خصيصاً لديزل قطار الرمل.
      * `check_excretion_and_atmosphere_invariant`: مبرمجة برقم 14 شخصاً و 3.5L.
@@ -137,6 +137,6 @@ flowchart TD
 ---
 
 ## 5. ميثاق الأمان والضمانات الحاكمة
-1. **المتن الأصلي خط أحمر:** عدم المساس بملف [`00_BASELINE/novel_baseline.md`](file:///d:/قطار%20الرمل/1/00_BASELINE/novel_baseline.md).
+1. **المتن الأصلي خط أحمر:** عدم المساس بملف [`00_BASELINE/novel_baseline.md`](../00_BASELINE/novel_baseline.md).
 2. **استمرارية الاختبارات الخضراء:** عدم قبول أي خطوة تؤدي لرسوب أي اختبار من الـ 65 اختباراً.
 3. **الحياد الإبداعي:** المحرك يقيس ويدقق الاتساق المنظومي ولا يتدخل في بلاغة الكاتب أو أسلوبه الأدبي.

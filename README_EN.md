@@ -4,7 +4,7 @@
 [![License: Dual](https://img.shields.io/badge/License-MIT%20(Engine)%20%7C%20All%20Rights%20Reserved%20(Novel)-blue.svg)](#-license--intellectual-property)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Vault: Obsidian Ready](https://img.shields.io/badge/Vault-Obsidian%20Ready-purple.svg)](https://obsidian.md/)
-[![CI: 99/99 Tests Passing](https://img.shields.io/badge/CI-99%2F99%20Tests%20Passing-brightgreen.svg)](#-test-suite--zero-regression)
+[![CI: 161 Tests Passing](https://img.shields.io/badge/CI-161%20Tests%20Passing-brightgreen.svg)](#-test-suite--zero-regression)
 [![World Invariants CI](https://github.com/bio-colab/novel/actions/workflows/audit.yml/badge.svg)](https://github.com/bio-colab/novel/actions/workflows/audit.yml)
 [![AI Evaluator: JEV System One](https://img.shields.io/badge/Evaluator-JEV%20System%20One%20(TypeSafe)-blueviolet.svg)](#-jev-system-one-evaluation)
 
@@ -46,7 +46,7 @@ Traditional worldbuilding suffers from retroactive continuity errors, sensory am
 * **Causal Event DAGs:** Mathematical verification of chronological event chains via topological sorting (Kahn’s algorithm), eliminating plot paradoxes.
 * **Epistemic Isolation:** Strict separation between character knowledge horizons and the author’s omniscient view.
 * **Obsidian-Native World Brain:** Bidirectional knowledge graph linking character affordances, semiotics, and material physics.
-* **Zero-Regression CI Pipeline:** 99 automated unit and mutation tests ensuring every scene remains physically and logically infallible.
+* **Zero-Regression CI Pipeline:** 161 passing automated unit and mutation tests (1 skipped) checking world and engine invariants.
 
 ---
 
@@ -57,7 +57,7 @@ This repository hosts two distinct, decoupled products:
 | Layer | Product | License | Description |
 | :--- | :--- | :--- | :--- |
 | **The OS Framework** | [`world_engine/`](world_engine/) | **MIT** (Open Source) | Universal narrative compiler, safe AST expression evaluator, schema validator, and causality DAG analyzer. Works for **any** deterministic novel or fictional universe. |
-| **Gold-Standard Reference Novel** | [`instances/sand_train/`](05_WORLD_BRAIN/) | **All Rights Reserved** | *Sand Train* (قطار الرمل): A tragedy of 14 souls trapped in a stalled prison locomotive in a freezing Iraqi desert ambush ($-8^\circ\text{C}$). Functions as the definitive reference instance. |
+| **Gold-Standard Reference Novel** | [`05_WORLD_BRAIN/`](05_WORLD_BRAIN/) | **All Rights Reserved** | *Sand Train* (قطار الرمل): A tragedy of 14 souls trapped in a stalled prison locomotive in a freezing Iraqi desert ambush ($-8^\circ\text{C}$). Functions as the definitive reference instance. |
 | **Micro-World Falsification Instance** | [`instances/orbital_station/`](instances/orbital_station/) | **MIT** | *Aurora-9 Airlock Failure*: A two-character orbital crisis proving multi-world universality with zero custom Python code. |
 
 ---
@@ -135,7 +135,7 @@ python -c "from world_engine.dag import CausalityDAGVerifier; v = CausalityDAGVe
 Novel-OS enforces a strict **Zero-Regression Invariant**:
 
 ```bash
-# Run all 99 automated unit, negative mutation, and cross-world tests
+# Run all 161 automated unit, negative mutation, and cross-world tests
 pytest tests/ -k "not test_simulation_engine" -v
 
 # Run the master world auditor across all 24 subsystems
@@ -143,7 +143,7 @@ python 02_TOOLS/world_auditor.py
 ```
 
 ### Verified Benchmark Results:
-* **Overall Tests:** `99 passed in 15.19s` (100% Green).
+* **Overall Tests:** `161 passed, 1 skipped` (`python -m pytest tests/ -q`).
 * **Master Subsystems:** `24/24 passed` (Reference integrity, bio-thermodynamics, spatial collisions, ammunition conservation, acoustic containment, and epistemology).
 * **Negative Mutation Falsifiability:** 14 automated mutation tests verifying that rule breaches are deterministically caught.
 
@@ -183,7 +183,7 @@ novel/
 ├── 01_SPECS_AND_RULES/              # 34 Statutory Physical & Sociological Laws
 ├── 02_TOOLS/                        # Legacy analytical shims & JEV engine
 ├── 05_WORLD_BRAIN/                  # Obsidian-ready ontology & interactive graph
-└── tests/                           # 99 automated unit & mutation tests
+└── tests/                           # 161 automated unit & mutation tests
 ```
 
 ---
