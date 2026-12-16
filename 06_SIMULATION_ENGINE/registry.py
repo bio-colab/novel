@@ -160,15 +160,15 @@ class EntityRegistry:
 
         # 3. Resources initialization
         self.resources["ammo"] = AmmoPoolModel(
-            total_initial_rounds=118,
+            total_initial_rounds=146,
             rounds_fired=0,
-            rounds_remaining=118,
-            distribution={"عباس": 27, "خالد": 28, "حناطة": 28, "مخزن_طوارئ": 35}
+            rounds_remaining=146,
+            distribution={"عباس": 30, "خالد": 28, "حناطة": 28, "مخزن_طوارئ": 60}  # كتالوج الكيانات بقرار المؤلف 2026-12-16
         )
         self.resources["water"] = WaterReserveModel(
-            total_initial_liters=14.0,
+            total_initial_liters=7.0,
             liters_consumed=0.0,
-            liters_remaining=14.0,
+            liters_remaining=7.0,
             canonical_car="car_01"
         )
         self.resources["fuel_line"] = FuelLineModel(
@@ -323,7 +323,7 @@ class EntityRegistry:
                 coordinates={"x_m": 2.4, "y_m": 20.5},
                 mass_kg=16.5,
                 material_type="polyethylene",
-                properties={"volume_liters": 14.0, "current_liters": 14.0, "state": "liquid_subzero_verge"}
+                properties={"volume_liters": 14.0, "current_liters": 7.0, "state": "liquid_subzero_verge"}
             ),
             EntityModel(
                 entity_id="ENT-PROP-3002",

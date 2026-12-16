@@ -62,15 +62,15 @@ biometrics_and_neurology:
 
 resources:
   ammunition:
-    total_initial_rounds: 118
+    total_initial_rounds: 146
     caliber: "7.62x39mm"
     distribution:
       خالد: 28
-      عباس: 27
+      عباس: 30
       حناطة: 28
-      مخزن_طوارئ: 35
+      مخزن_طوارئ: 60
   water:
-    total_initial_liters: 14.0
+    total_initial_liters: 7.0  # نصف البرميل عند البداية بحسب المتن
     canonical_container_car: "car_01"
     respiration_loss_l_per_min_per_person: 0.000667
 

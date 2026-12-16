@@ -57,7 +57,7 @@ def main():
             }
         },
         "instantiated_manifests": {
-            "world_manifest": "05_WORLD_BRAIN/world_manifest.yaml (صحراء السماوة، حرارة -8C، طوبولوجيا 4 عربات 57.4م، 14 لتراً ماء، 118 طلقة)",
+            "world_manifest": "05_WORLD_BRAIN/world_manifest.yaml (صحراء السماوة، حرارة -8C، طوبولوجيا 4 عربات 57.4م، 7 لترات ماء، 146 طلقة)",
             "rules_manifest": "01_SPECS_AND_RULES/rules_manifest.yaml (16 قانوناً دستورياً تشمل تجمد الديزل CFPP، فرامل ويستنغهاوس، تيبس الأصابع، الإخراج الحبيس)",
             "causality_graph": "05_WORLD_BRAIN/causality_graph.yaml (16 حدثاً سببياً)"
         },

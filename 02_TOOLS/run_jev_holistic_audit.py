@@ -38,7 +38,7 @@ def main():
         "characters_count": 14,
         "character_use_values": "كل شخصية تمتلك قيمة استعمالية حصرية في البقاء (Unique Survival Use-Value) لمنع أي تكرار وظيفي",
         "documented_bugs_count": 12,
-        "resources": "14 لتر ماء، 118 طلقة كلاشينكوف، 1 أنبوب وقود متصدع، بطاريات رصاص تتفرغ خلال 3-4.5 ساعات",
+        "resources": "7 لترات ماء (نصف برميل سعته 14)، 146 طلقة كلاشينكوف، 1 أنبوب وقود متصدع، بطاريات رصاص تتفرغ خلال 3-4.5 ساعات",
         "current_tools": [
             "world_auditor.py (22 deterministic subsystems passing 100%)",
             "epistemic_tracker.py (information horizon & metaphor filter)",

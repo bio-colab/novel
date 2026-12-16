@@ -164,7 +164,7 @@ inventory:
   water_supply:
     container: "blue_polyethylene_barrel_car_01"
     coordinates: { x_m: 2.4, y_m: 20.5 }
-    volume_remaining_liters: 14.0
+    volume_remaining_liters: 7.0  # نصف سعة البرميل (14 لتراً) عند البداية بحسب المتن؛ يهبط لاحقاً إلى دون الثلث
     state: "liquid_subzero_verge"
     ration_unit_ml: 100.0
 
@@ -174,7 +174,8 @@ inventory:
       rounds: 60
     weapon_khalid_ak47_rounds: 28
     weapon_abbas_ak47_rounds: 30
-    total_effective_rounds: 118
+    weapon_hannata_ak47_rounds: 28
+    total_effective_rounds: 146
 
   tools:
     english_wrench_12in:

@@ -1,5 +1,5 @@
 # Novel-OS: Deterministic Narrative World Engine
-### The World's First Software-Engineered Operating System & Digital Twin Framework for Literature
+### A Software-Engineered Operating System & Digital Twin Framework for Literature
 
 [![License: Dual](https://img.shields.io/badge/License-MIT%20(Engine)%20%7C%20All%20Rights%20Reserved%20(Novel)-blue.svg)](#-license--intellectual-property)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -42,7 +42,7 @@ world-engine audit --manifest instances/deep_sea/world_manifest.yaml
 **Novel-OS** (`world_engine`) is an open-source operating system that treats literary fiction as **high-integrity software**. 
 
 Traditional worldbuilding suffers from retroactive continuity errors, sensory amnesia, biophysical violations, and causal paradoxes. Novel-OS solves this by establishing a **computable Digital Twin** of your narrative world:
-* **Declarative Physical Laws (DSL):** 34 statutory laws governing thermodynamics, hypoxia, pneumatics, acoustics, ballistics, and social entropy.
+* **Documented Physical Laws:** 42 documented laws (16 declarative DSL) governing thermodynamics, hypoxia, pneumatics, acoustics, ballistics, and social entropy.
 * **Causal Event DAGs:** Mathematical verification of chronological event chains via topological sorting (Kahn’s algorithm), eliminating plot paradoxes.
 * **Epistemic Isolation:** Strict separation between character knowledge horizons and the author’s omniscient view.
 * **Obsidian-Native World Brain:** Bidirectional knowledge graph linking character affordances, semiotics, and material physics.
@@ -152,10 +152,10 @@ python 02_TOOLS/world_auditor.py
 ## 🤖 JEV System One Live AI Evaluation
 
 Novel-OS incorporates TypeSafe **JEV System One** AI models (`jev-latest`) as an objective supervisory compiler:
-* **Falsification Rigor:** `1.90 / 2.0` (86% confidence).
-* **Multi-World OS Universality:** `1.99 / 2.0` (99% confidence, 100% Level 2).
-* **Zero-Regression Stability:** `1.89 / 2.0` (93% probability).
-* **Milestone Status:** **`milestone_fully_achieved`** (92% probability).
+* **Falsification Rigor:** `1.90 / 2.0` (internal JEV evaluation score, not an independent measurement).
+* **Multi-World OS Universality:** `1.99 / 2.0` (internal JEV evaluation score).
+* **Zero-Regression Stability:** `1.89 / 2.0` (internal JEV evaluation score).
+* **Milestone Status:** **`milestone_fully_achieved`** (JEV model judgement; read alongside the test counts above).
 
 ---
 

@@ -33,7 +33,7 @@ tools_profile = {
             "metrics": [
                 "Spatial Non-Collision: Distinct (x,y) per character",
                 "Boundary Confinement: [y_start, y_end] envelope",
-                "Resource Balance: 118 rounds ammo exact, 14.0L water exact",
+                "Resource Balance: 146 rounds ammo exact, 7.0L water exact",
                 "Pneumatics: 0.0 bar fail-safe clamping",
                 "Acoustic Isolation: >35 dB inter-car attenuation"
             ],

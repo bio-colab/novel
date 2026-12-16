@@ -56,13 +56,13 @@ resource_ledger:
   initial_inventories:
     - resource_id: "water_barrel_01"
       category: "water"
-      amount: 14.0
+      amount: 7.0  # نصف البرميل عند البداية بحسب المتن («البرميل مال الحرس بي نص»)؛ سعة البرميل 14 لتراً
       unit: "liters"
       location_zone_id: "car_1"
       consumption_rate_per_hour_per_capita: 0.04
     - resource_id: "kalashnikov_rounds_total"
       category: "ammunition"
-      amount: 118
+      amount: 146  # كتالوج الكيانات مصدر الحقيقة بقرار المؤلف 2026-12-16: 28+30+28+60
       unit: "rounds"
       location_zone_id: "car_0"
     - resource_id: "diesel_fuel_tank"

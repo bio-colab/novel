@@ -332,7 +332,7 @@ props:
   material_type: polyethylene
   properties:
     volume_liters: 14.0
-    current_liters: 14.0
+    current_liters: 7.0  # نصف السعة عند البداية بحسب المتن
     state: liquid_subzero_verge
 - entity_id: ENT-PROP-3002
   numeric_id: 3002

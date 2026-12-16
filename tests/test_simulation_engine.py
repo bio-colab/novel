@@ -347,7 +347,7 @@ class TestSimulationEngine(unittest.TestCase):
         self.assertEqual(ctx["final_minute"], 645)
 
         # Check specific state facts in replayed registry
-        self.assertEqual(replayed_reg.resources["ammo"].distribution["عباس"], 24)
+        self.assertEqual(replayed_reg.resources["ammo"].distribution["عباس"], 27)  # 30 ابتدائية (الكتالوج) ناقص 3 مطلقة
         self.assertEqual(replayed_reg.environment["ambient_temp_c"], -8.0)
 
         # Assert zero discrepancies between simulated and replayed states

@@ -71,19 +71,6 @@ characters:
       - وجوده في المشهد السردي (خالد)
       blind_spots:
       - ما يدور خلف الحواجز المكانية المعزولة
-  أبو_وليد:
-    name_ar: أبو وليد
-    agency_type: primary_agent
-    affordance_slot: slot_أبو_وليد
-    vitals:
-      core_temp_c: 36.8
-      dexterity_percent: 90
-      allostatic_load: 0.2
-    epistemic_bubble:
-      known_truths:
-      - وجوده في المشهد السردي (أبو وليد)
-      blind_spots:
-      - ما يدور خلف الحواجز المكانية المعزولة
   سردار:
     name_ar: سردار
     agency_type: cohort_agent

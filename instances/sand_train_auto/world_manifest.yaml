@@ -85,9 +85,9 @@ resource_ledger:
     location_zone_id: zone_1_قطار
     consumption_rate_per_hour_per_capita: 0.0
 headcount_target:
-  initial_total: 10
+  initial_total: 9  # بعد دمج «أبو وليد» كنيةً لخالد بقرار المؤلف 2026-12-16
   demographic_breakdown:
-    primary_agents: 6
+    primary_agents: 5
     cohort_agents: 4
 rules_manifest_ref: rules_manifest.yaml
 entities_catalog_ref: entities_catalog.yaml
